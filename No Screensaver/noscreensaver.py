@@ -1,9 +1,16 @@
 import pyautogui
 
-# A infinite loop
+# One keep-awake step: wait, then click once so the computer sees activity.
+WAIT_SECONDS = 40           # how long to wait before each click
+CLICK_POSITION = (50, 400)  # where to click: (x, y) in pixels, near the left edge of the screen
+
+
+def keep_awake_step():
+    """Wait WAIT_SECONDS seconds, then click once at CLICK_POSITION."""
+    pyautogui.sleep(WAIT_SECONDS)
+    pyautogui.click(*CLICK_POSITION)
+
+
+# A infinite loop: repeat the step until the user presses Ctrl+C
 while 1>0:
-    # makes the mouse sleep or wait for 40 seconds
-    pyautogui.sleep(40)
-    # clicks about in the corner of the screen like
-    # on the co-ordinates of (50,400)
-    pyautogui.click(50,400)
+    keep_awake_step()
