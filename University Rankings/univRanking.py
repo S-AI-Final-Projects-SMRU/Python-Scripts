@@ -20,7 +20,10 @@ def getInformation(selectedCountry, rankingFileName, capitalsFileName):
     country_counter = 0
     country_counter_rank = 1
 
-    file = open("output.txt", "w")  # open output.txt file where output is stored
+    # buffering=1 writes each line to output.txt as soon as it is written. The file is
+    # never closed, so without it a failed call's lines waited in memory and were written
+    # later, over whatever output.txt held by then (see the failure path at the average).
+    file = open("output.txt", "w", buffering=1)  # open output.txt file where output is stored
 
     for line in range(len(TopUni)):
         counter += 1
@@ -82,6 +85,11 @@ def getInformation(selectedCountry, rankingFileName, capitalsFileName):
         counter += 1
 
     # THE AVERAGE SCORE CALCULATIONS
+    # Failure path: if no row of the ranking file has Country exactly equal to
+    # selectedCountry (a typo, other capital letters, or no ranked university), the loop
+    # above leaves number_of_universities at 0 and the next line raises
+    # ZeroDivisionError. output.txt then holds only parts 1-3 (total, countries_lst,
+    # continents_lst); the input files are not changed, and a later call starts afresh.
     averageScore = university_score / number_of_universities
     file.write("The average score => {}%\n" .format(round(averageScore, 1)))  # PART 6 AVERAGE SCORE                                                                                                         # PART 6
 
