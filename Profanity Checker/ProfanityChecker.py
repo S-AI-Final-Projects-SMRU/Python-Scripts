@@ -87,6 +87,14 @@ print("\nSentiment Scores:")
 for key, value in sentiment_scores.items():
     print(key, ': ', value)
 
+# Invariant (tested by ProfanityInvariantTest.py; run: python3 work/R35-T004/check.py):
+# the label depends only on the compound score c (-1 to 1) and follows five ordered bands:
+#   Very Negative: c < -0.5  |  Negative: -0.5 <= c < 0  |  Neutral: c == 0
+#   Positive: 0 < c <= 0.5   |  Very Positive: c > 0.5
+# So a higher score never gets a lower label, and -c always gets the mirror label of c
+# (Very Positive <-> Very Negative, Positive <-> Negative, Neutral stays Neutral).
+# Example: "I think the cats are darn happy today" scores c = 0.5719, so its label is
+# "Very Positive"; a score of -0.5719 would get "Very Negative".
 # Print sentiment label based on compound score
 sentiment_label = ''
 if sentiment_scores['compound'] > 0.5:
@@ -103,6 +111,8 @@ else:
 print("\nSentiment Label: " + sentiment_label)
 
 # Write input and output to CSV file
+# Each run appends (never overwrites) two rows: the header row, then this run's data row
+# with the same text, scores and label that were printed above.
 with open('profanitycheckeroutput.csv', 'a', newline='') as file:
     writer = csv.writer(file)
     #name the columns
