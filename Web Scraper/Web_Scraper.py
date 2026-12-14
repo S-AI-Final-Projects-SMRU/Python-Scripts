@@ -1,3 +1,16 @@
+"""Web Scraper: print and save the blog titles listed on python.org/blogs.
+
+Contract (locked by WebScraperTest.py, run by work/R35-T001/check.py):
+  Input    : no arguments. One GET request to URL; only response.content is read.
+  Selects  : every <h2 class="blog-title">, in page order. Other tags and classes
+             are ignored; repeated titles are kept.
+  Output   : prints "Python.org Blog Titles:", a blank line, "<n>. <title>" for
+             each title (n starts at 1, title stripped of outer whitespace), a
+             blank line, then "Blog titles saved to 'blog_titles.txt'."
+  Mutation : creates or overwrites blog_titles.txt in the current folder with one
+             stripped title per line. No titles -> an empty file.
+  Returns  : nothing. This is a script: the code runs when the file is executed.
+"""
 import requests
 from bs4 import BeautifulSoup
 

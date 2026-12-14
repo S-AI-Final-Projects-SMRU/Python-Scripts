@@ -1,0 +1,6 @@
+# Packages needed by work/R35-T001/check.py (Web_Scraper.py imports requests and bs4;
+# both are listed in Web Scraper/README.md).
+# check.py installs them itself if they are missing; to do it by hand:
+#     python3 -m pip install -r work/R35-T001/requirements.txt
+requests
+beautifulsoup4
