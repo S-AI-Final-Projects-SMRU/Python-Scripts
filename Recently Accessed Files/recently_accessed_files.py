@@ -2,6 +2,15 @@ import os
 import datetime
 
 def get_file_access_time(file_path):
+  """Return when file_path was last ACCESSED (st_atime), as float seconds since 1970.
+
+  Protected condition (see RecentlyAccessedFilesTest.py): this must stay the access
+  time, not the modification time (getmtime) or the change/creation time (getctime),
+  and keep its fraction of a second. A new file's access and modification times are
+  the same, so only a file whose two times differ shows such a mistake. Reading the
+  time does not change the file. get_recently_accessed_files uses it to keep files
+  accessed at or after time_threshold, and to list them newest access first.
+  """
   return os.path.getatime(file_path)
 
 def get_recently_accessed_files(directory_path, time_threshold=None):
