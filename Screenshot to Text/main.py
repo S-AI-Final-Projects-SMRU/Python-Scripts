@@ -4,6 +4,17 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, Text, Scrollbar
 
 def extract_text_from_image(img):  #Extracts Text from Image using Pytesseract
+    # Cost, for an image of n = width x height pixels.
+    # Claim (from the code): this function does a constant amount of work itself: one
+    # call to pytesseract.image_to_string(img). That call writes the image to a
+    # temporary PNG file (O(n)), starts the tesseract program once (a fixed start-up
+    # cost, the same for every n), and reads back the text. Tesseract must look at
+    # every pixel, so a call is at least linear in n; Tesseract's worst case also
+    # depends on how much text the image holds, and is not claimed here.
+    # Observed (work/R35-T009, Tesseract 5.3.4, lines of text filling the image): about
+    # 80 ms of start-up even for one word, then time grew roughly in proportion to n:
+    # about 0.1 s for 97,200 pixels, 0.2 s for 334,800 and 0.6 s for 1,285,200.
+    # Side effect: pytesseract sets img.format to "PNG" if the image had no format.
     try:
         text = pytesseract.image_to_string(img)
         return text
